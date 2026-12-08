@@ -391,7 +391,7 @@ body[data-theme=dark] .ab-wrap{--road:#3A3229}
         </div>
 
         <div class="fr-pitch" style="width:100%;max-width:760px;margin:0 auto;box-sizing:border-box;background:var(--card);padding:26px clamp(20px,4vw,48px) 40px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
-          <h1 style="margin:0;font-weight:700;font-stretch:87.5%;font-size:clamp(36px,6.4vw,64px);line-height:.98;letter-spacing:-0.03em">December 15, 2026</h1>
+          <h1 style="margin:0;font-weight:700;font-stretch:87.5%;font-size:clamp(36px,6.4vw,64px);line-height:.98;letter-spacing:-0.03em">January 11, 2027</h1>
           <span style="font-size:clamp(15px,1.9vw,18px);line-height:1.4;color:var(--muted);max-width:26em">We create routes, you order anywhere.</span>
           <sc-if value="{{ preLaunch }}" hint-placeholder-val="{{ true }}">
             <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
@@ -604,9 +604,9 @@ body[data-theme=dark] .ab-wrap{--road:#3A3229}
             <input placeholder="Security code" inputmode="numeric" style="height:52px;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;background:var(--paper);font-size:16px"></input>
           </div>
           <input placeholder="Delivery address" style="height:52px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;background:var(--paper);font-size:16px"></input>
-          <button type="button" disabled="" style="height:56px;border:0;border-radius:10px;background:var(--line);color:var(--muted);font-weight:700;font-size:17px;cursor:not-allowed">Orders open December 15, 2026, 12pm EST</button>
+          <button type="button" disabled="" style="height:56px;border:0;border-radius:10px;background:var(--line);color:var(--muted);font-weight:700;font-size:17px;cursor:not-allowed">Orders open January 11, 2027, 12pm EST</button>
           <button onClick="{{ goAccount }}" style="height:52px;border:1.5px solid var(--ink);border-radius:10px;background:transparent;color:var(--ink);font-weight:600;font-size:16px;cursor:pointer" style-hover="border-color:#2E5AAC;color:#2E5AAC">Create an account to order on launch day</button>
-          <span style="font-size:13px;color:var(--muted);line-height:1.45">This price is a quote. Prices can change before launch. From December 15 at 12pm EST, Farroute holds each payment until a courier confirms the purchase, and refunds the full amount if no courier accepts the job within 72 hours.</span>
+          <span style="font-size:13px;color:var(--muted);line-height:1.45">This price is a quote. Prices can change before launch. From January 11 at 12pm EST, Farroute holds each payment until a courier confirms the purchase, and refunds the full amount if no courier accepts the job within 72 hours.</span>
         </div>
       </section>
     </sc-if>
@@ -942,7 +942,7 @@ body[data-theme=dark] .ab-wrap{--road:#3A3229}
     <sc-if value="{{ isAccount }}" hint-placeholder-val="{{ false }}">
       <section data-screen-label="Create account" style="max-width:520px;margin:0 auto;padding:48px 20px 64px;display:flex;flex-direction:column;gap:18px">
         <div style="display:flex;flex-direction:column;gap:8px">
-          <span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--routeInk)">Opens December 15, 2026, 12pm EST</span>
+          <span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--routeInk)">Opens January 11, 2027, 12pm EST</span>
           <h1 style="margin:0;font-weight:700;font-stretch:87.5%;font-size:clamp(34px,6vw,48px);line-height:1;letter-spacing:-0.02em">{{ acHeading }}</h1>
           <p style="margin:0;font-size:16px;line-height:1.5;color:var(--muted)">{{ acSub }}</p>
         </div>
@@ -983,7 +983,7 @@ body[data-theme=dark] .ab-wrap{--road:#3A3229}
             </label>
             <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:2px 0">
               <input type="checkbox" checked="{{ remindMe }}" onChange="{{ onRemindMe }}" style="width:18px;height:18px;margin-top:2px;accent-color:#2E5AAC;cursor:pointer"></input>
-              <span style="font-size:15px;line-height:1.45">Remind me on launch day, December 15, 2026, at 12pm EST.</span>
+              <span style="font-size:15px;line-height:1.45">Remind me on launch day, January 11, 2027, at 12pm EST.</span>
             </label>
             <sc-if value="{{ googleReady }}" hint-placeholder-val="{{ false }}">
               <div style="display:flex;align-items:center;gap:12px;padding:2px 0"><span style="height:1px;background:var(--line);flex:1"></span><span style="font-size:13px;color:var(--muted)">or</span><span style="height:1px;background:var(--line);flex:1"></span></div>
@@ -1540,12 +1540,12 @@ class Component extends DCLogic {
       const jobsV = jobs.map(j => ({ ...j, size: sizeById[j.id], code: (cities[j.dest.split(', ')[1]] || [])[4] }));
       const jc = cities[job.dest.split(', ')[1]] || dc;
       // Counts down to launch. The clock above ticks once a second. Farroute
-      // opens at noon in New York on December 15, which is 17:00 UTC, and the
+      // opens at noon in New York on January 11, which is 17:00 UTC, and the
       // instant is written in UTC so that it is the same moment in every
       // country. Written without the Z, a browser would read it as midnight
       // wherever the visitor happens to be, and the site would open at a
       // different moment in each one.
-      const LAUNCH = new Date('2026-12-15T17:00:00Z').getTime();
+      const LAUNCH = new Date('2027-01-11T17:00:00Z').getTime();
       const left = Math.max(0, LAUNCH - (s.now || Date.now()));
       const pad2 = n => String(n).padStart(2, '0');
       return {
@@ -1563,7 +1563,7 @@ class Component extends DCLogic {
         onAcEmail: e => this.setState({ acEmail: e.target.value, acMissing: false }),
         acHeading: s.accountDone ? 'Account Created' : 'Create your account',
         acSub: s.accountDone ? 'Route anything.'
-          : 'An account saves your delivery address. Farroute emails you when orders open at 12pm EST on December 15.',
+          : 'An account saves your delivery address. Farroute emails you when orders open at 12pm EST on January 11.',
         acMissing: !!s.acMissing, acMissingText: s.acMissingText || '',
         isPersonal: (s.acctType || 'personal') === 'personal',
         isBusiness: s.acctType === 'business',
