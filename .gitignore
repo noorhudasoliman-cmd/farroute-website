@@ -1,0 +1,34 @@
+# Dependencies and build output
+node_modules/
+.netlify/
+
+# Secrets. Never commit these. Real values belong in Netlify environment
+# variables marked secret, or in the macOS keychain.
+.env
+.env.*
+*.pem
+*.key
+
+# Test output
+test-results/
+playwright-report/
+.playwright/
+
+# macOS
+.DS_Store
+
+# Internal planning documents.
+#
+# This GitHub repository is PUBLIC (verified against the GitHub API on
+# December 8, 2026: "private": false). The docs folder holds the Founding 100
+# MVP plan, the FAQ and the courier pay document, which together describe fees,
+# margins, provider accounts and launch strategy. Committing the docs folder
+# while the repository is public would publish all of that to anyone.
+#
+# The files stay on disk and every future session can read them. Once decision
+# D16 is settled and the repository is private, delete this block so the plan
+# travels with the code.
+docs/*
+# The baseline pictures are the home page hero, which is already public, and
+# the map visual test cannot run without the baseline pictures.
+!docs/baseline/

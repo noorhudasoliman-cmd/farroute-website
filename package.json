@@ -1,0 +1,15 @@
+{
+  "name": "farroute-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "farroute.com. The site itself is plain HTML, CSS and JavaScript and needs no build step. The tooling here exists only to test the site.",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "test": "playwright test",
+    "test:map": "playwright test tests/map-visual.spec.mjs",
+    "baseline": "playwright test tests/map-visual.spec.mjs --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}
